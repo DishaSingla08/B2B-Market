@@ -213,7 +213,7 @@ export default async function HomePage() {
         <div className="app-container">
           <div className="mx-auto max-w-3xl text-center">
             <h1 className="text-3xl font-bold tracking-tight text-[var(--color-ink)] sm:text-5xl">
-              Find where to sell your products &amp; where to buy raw materials
+              The Global Hub for Markets, Shops &amp; Raw Materials
             </h1>
             <p className="mt-4 text-base text-[var(--color-ink-muted)] sm:text-lg">
               Connect directly with real shops, factories, wholesalers, and
