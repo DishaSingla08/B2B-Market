@@ -122,3 +122,4 @@ Designed cleanly so it works locally with zero external setup and can switch to 
 - **Authentication:** `bcryptjs` + database-backed HTTP-only sessions
 - **CSV Import:** Safe CSV parser (`papaparse` or built-in RFC 4180 parser)
 - **API Style:** Next.js Route Handlers (`/api/...`)
+

@@ -38,11 +38,11 @@ A simple, step-by-step checklist to build our website phase by phase.
 ---
 
 ## Phase 2: Project Setup
-- [ ] Set up the starter website project (Next.js, TypeScript, Tailwind CSS)
-- [ ] Create clean folders for pages, components, database, and helpers
-- [ ] Set up shared styles (fonts, colors, buttons, cards, spacing)
-- [ ] Run the website locally to verify everything starts smoothly
-- [ ] **GitHub Update:** Commit and push Phase 2 changes
+- [x] Set up the starter website project (Next.js, TypeScript, Tailwind CSS)
+- [x] Create clean folders for pages, components, database, and helpers
+- [x] Set up shared styles (fonts, colors, buttons, cards, spacing)
+- [x] Run the website locally to verify everything starts smoothly
+- [x] **GitHub Update:** Commit and push Phase 2 changes
 
 ---
 
@@ -148,7 +148,7 @@ A simple, step-by-step checklist to build our website phase by phase.
 | :--- | :--- | :--- | :--- |
 | 0 | GitHub Connection & Setup | Done | Yes |
 | 1 | Planning & Design Basics | Done | Yes |
-| 2 | Project Setup | Pending | No |
+| 2 | Project Setup | Done | Yes |
 | 3 | Database & Sample Data | Pending | No |
 | 4 | Main Layout & Home Page | Pending | No |
 | 5 | Search & Discovery Pages | Pending | No |
