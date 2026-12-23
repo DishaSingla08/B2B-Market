@@ -65,13 +65,13 @@ A simple, step-by-step checklist to build our website phase by phase.
 ---
 
 ## Phase 4: Main Layout & Home Page
-- [ ] Build the top navigation bar (Home, Find Markets, Raw Materials, Directory, Post Business)
-- [ ] Make the navigation menu work smoothly on mobile phones
-- [ ] Build the Home Page hero section with a dual search bar ("Where to Sell" / "Buy Raw Materials")
-- [ ] Add category / industry cards to browse quickly
-- [ ] Add a "Featured Shops & Companies" section
-- [ ] Add a clean footer with useful links
-- [ ] **GitHub Update:** Commit and push Phase 4 changes
+- [x] Build the top navigation bar (Home, Find Markets, Raw Materials, Directory, Post Business)
+- [x] Make the navigation menu work smoothly on mobile phones
+- [x] Build the Home Page hero section with a dual search bar ("Where to Sell" / "Buy Raw Materials")
+- [x] Add category / industry cards to browse quickly
+- [x] Add a "Featured Shops & Companies" section
+- [x] Add a clean footer with useful links
+- [x] **GitHub Update:** Commit and push Phase 4 changes
 
 ---
 
@@ -150,7 +150,7 @@ A simple, step-by-step checklist to build our website phase by phase.
 | 1 | Planning & Design Basics | Done | Yes |
 | 2 | Project Setup | Done | Yes |
 | 3 | Database & Backend APIs | Done | Yes |
-| 4 | Main Layout & Home Page | Pending | No |
+| 4 | Main Layout & Home Page | Done | Yes |
 | 5 | Search & Discovery Pages | Pending | No |
 | 6 | Complete Shop / Company Detail Pages | Pending | No |
 | 7 | Posting Businesses, Requirements & Inquiries | Pending | No |
