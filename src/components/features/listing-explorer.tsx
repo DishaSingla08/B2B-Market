@@ -588,7 +588,7 @@ export function ListingExplorer({ mode }: ListingExplorerProps) {
                   ? "Search raw material, specification, or supplier company..."
                   : "Search product, buyer demand, or shop/company name..."
               }
-              className="app-input pl-9"
+              className="app-input pl-10"
             />
           </div>
           <Button type="submit" variant={isRaw ? "buy" : "sell"}>

@@ -352,7 +352,7 @@ export function BusinessExplorer() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Search shop name, company, product, or city..."
-              className="app-input pl-9"
+              className="app-input pl-10"
             />
           </div>
           <Button type="submit" variant="primary">

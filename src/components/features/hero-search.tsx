@@ -109,7 +109,7 @@ export function HeroSearch({ countries }: HeroSearchProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={activeMode.placeholder}
-            className="app-input pl-9 h-11"
+            className="app-input pl-10 h-11"
             aria-label={activeMode.placeholder}
           />
         </div>
@@ -120,7 +120,7 @@ export function HeroSearch({ countries }: HeroSearchProps) {
             <select
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="app-input pl-9 h-11 bg-white"
+              className="app-input pl-10 h-11 bg-white"
               aria-label="Filter by country"
             >
               <option value="">All countries</option>
@@ -136,7 +136,7 @@ export function HeroSearch({ countries }: HeroSearchProps) {
               value={country}
               onChange={(e) => setCountry(e.target.value)}
               placeholder="Country (any)"
-              className="app-input pl-9 h-11"
+              className="app-input pl-10 h-11"
               aria-label="Country"
             />
           )}
