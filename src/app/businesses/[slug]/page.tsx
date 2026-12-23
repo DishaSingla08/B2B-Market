@@ -254,22 +254,22 @@ export default async function BusinessDetailPage({ params }: PageProps) {
           <div className="h-24 w-full bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700" />
         )}
 
-        <div className="app-container pb-6">
-          <div className="-mt-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="flex items-end gap-4">
+        <div className="app-container py-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-4 sm:items-center">
               {business.logoUrl ? (
                 <img
                   src={business.logoUrl}
                   alt={`${business.name} logo`}
-                  className="h-20 w-20 rounded-2xl border-4 border-white bg-white object-cover shadow-md"
+                  className="h-16 w-16 shrink-0 rounded-2xl border border-[var(--color-border)] bg-white object-cover shadow-xs sm:h-20 sm:w-20"
                 />
               ) : (
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl border-4 border-white bg-blue-50 text-2xl font-bold text-[var(--color-brand)] shadow-md">
+                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-xl font-bold text-[var(--color-brand)] shadow-xs sm:h-20 sm:w-20 sm:text-2xl">
                   {getInitials(business.name)}
                 </div>
               )}
 
-              <div className="min-w-0 pb-1">
+              <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-2xl font-bold tracking-tight text-[var(--color-ink)] sm:text-3xl">
                     {business.name}
