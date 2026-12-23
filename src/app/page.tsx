@@ -342,10 +342,6 @@ export default async function HomePage() {
               <h2 className="text-2xl font-bold tracking-tight text-[var(--color-ink)]">
                 Featured Shops &amp; Companies
               </h2>
-              <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
-                Verified and recently registered global businesses with full
-                contact profiles.
-              </p>
             </div>
             <Link
               href="/directory"
