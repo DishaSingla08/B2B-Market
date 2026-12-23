@@ -93,14 +93,14 @@ A simple, step-by-step checklist to build our website phase by phase.
 ---
 
 ## Phase 6: Complete Shop / Company Detail Pages
-- [ ] Build a dedicated profile page for every shop or company
-- [ ] Show company/shop basics (name, logo, description, business type, verified badge)
-- [ ] Show complete contact details (full address, city/state, phone, email, website, opening hours)
-- [ ] Show all products sold and raw materials supplied (with price range, MOQ, lead time)
-- [ ] Show related matches (e.g., raw material suppliers for a product, or markets that buy it)
-- [ ] Add a Save / Bookmark button
-- [ ] Add a "Send Inquiry / Request Quote" form right on the profile page
-- [ ] **GitHub Update:** Commit and push Phase 6 changes
+- [x] Build a dedicated profile page for every shop or company
+- [x] Show company/shop basics (name, logo, description, business type, verified badge)
+- [x] Show complete contact details (full address, city/state, phone, email, website, opening hours)
+- [x] Show all products sold and raw materials supplied (with price range, MOQ, lead time)
+- [x] Show related matches (e.g., raw material suppliers for a product, or markets that buy it)
+- [x] Add a Save / Bookmark button
+- [x] Add a "Send Inquiry / Request Quote" form right on the profile page
+- [x] **GitHub Update:** Commit and push Phase 6 changes
 
 ---
 
@@ -152,7 +152,7 @@ A simple, step-by-step checklist to build our website phase by phase.
 | 3 | Database & Backend APIs | Done | Yes |
 | 4 | Main Layout & Home Page | Done | Yes |
 | 5 | Search & Discovery Pages | Done | Yes |
-| 6 | Complete Shop / Company Detail Pages | Pending | No |
+| 6 | Complete Shop / Company Detail Pages | Done | Yes |
 | 7 | Posting Businesses, Requirements & Inquiries | Pending | No |
 | 8 | Admin & Bulk Data Tools (Optional) | Pending | No |
 | 9 | Testing, Fixes & Mobile Polish | Pending | No |
