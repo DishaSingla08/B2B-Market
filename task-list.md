@@ -9,12 +9,12 @@ A simple, step-by-step checklist to build our website phase by phase.
 
 ## Project Notes (Fill in before Phase 1)
 - **GitHub Repo URL:** `https://github.com/DishaSingla08/B2B-Market.git`
-- **Important Rule — Fully Dynamic (No Hardcoding):** Every shop/company, product, raw material, category, location, stat, inquiry, and review must come from the real database via backend APIs — never hardcoded in pages or UI components.
-- **Website Name:** _(to be decided)_
-- **Target Region & Currency:** _(e.g., India / INR, or global)_
-- **Industries to Start With:** _(e.g., all industries, or specific ones)_
-- **Tech Stack:** Next.js + TypeScript + Tailwind CSS + SQLite/Prisma _(default — can change)_
-- **Login & Accounts in v1:** _(yes / no — can decide in Phase 1)_
+- **Important Rule — Fully Dynamic (No Hardcoding):** Every shop/company, product, raw material, category, currency, location, stat, inquiry, review, and account must come from the real database via backend APIs — never hardcoded in pages or UI components.
+- **Website Name:** `A2Zmarket.disha`
+- **Target Region & Currency:** Global (multi-currency stored dynamically in the database)
+- **Industries to Start With:** Open to all industries (categories managed dynamically in the database)
+- **Tech Stack:** Next.js + TypeScript + Tailwind CSS + SQLite/Prisma + Zod + bcryptjs
+- **Login & Accounts in v1:** Yes (real email/password auth, HTTP-only sessions, USER & ADMIN roles)
 
 ---
 
@@ -28,12 +28,12 @@ A simple, step-by-step checklist to build our website phase by phase.
 ---
 
 ## Phase 1: Planning & Design Basics
-- [ ] Confirm target region, currency, and starting industries
-- [ ] Pick a website name, colors, and clean visual style
-- [ ] Decide all details to show for each shop/company (name, address, phone, email, website, products, prices, minimum order, etc.)
-- [ ] Confirm the list of pages we need
-- [ ] Write a short plan/summary of the design and data structure
-- [ ] **GitHub Update:** Commit and push Phase 1 changes
+- [x] Confirm target region, currency, and starting industries
+- [x] Pick a website name, colors, and clean visual style
+- [x] Decide all details to show for each shop/company (name, address, phone, email, website, products, prices, minimum order, etc.)
+- [x] Confirm the list of pages we need
+- [x] Write a short plan/summary of the design and data structure
+- [x] **GitHub Update:** Commit and push Phase 1 changes
 
 ---
 
@@ -49,16 +49,16 @@ A simple, step-by-step checklist to build our website phase by phase.
 ## Phase 3: Database & Backend APIs (No Hardcoded Data)
 - [ ] Set up and connect the local database (SQLite + Prisma)
 - [ ] Create database tables for:
+  - [ ] Users & Sessions (real login/auth)
   - [ ] Shops / Companies
-  - [ ] Products (what they sell)
-  - [ ] Raw Materials (what they supply or need)
-  - [ ] Categories / Industries
-  - [ ] Locations (city / state)
+  - [ ] Products (what they sell) & Raw Materials (what they supply or need)
+  - [ ] Categories / Industries (open to all industries)
+  - [ ] Currencies (global multi-currency)
   - [ ] Inquiries (messages between businesses)
-  - [ ] Reviews & Ratings
-- [ ] Build real backend API routes to create, read, update, and delete (CRUD) businesses, products, raw materials, categories, locations, inquiries, and reviews
-- [ ] Make sure zero business listings, categories, or stats are hardcoded in the frontend
-- [ ] _(Optional)_ Add a separate seed/import script so you can load initial records into the database (or start completely empty and add via forms / CSV)
+  - [ ] Reviews, Ratings & Bookmarks
+- [ ] Build real backend API routes for authentication and full CRUD (create, read, update, delete)
+- [ ] Make sure zero business listings, categories, currencies, or stats are hardcoded in the frontend
+- [ ] Add a clean CLI helper to promote an existing user account to Admin (no hardcoded passwords)
 - [ ] Test that all API endpoints save, update, filter, and load real database records
 - [ ] **GitHub Update:** Commit and push Phase 3 changes
 
@@ -104,18 +104,20 @@ A simple, step-by-step checklist to build our website phase by phase.
 
 ---
 
-## Phase 7: Posting Businesses, Requirements & Inquiries
-- [ ] Build a form to add a new shop or company profile
+## Phase 7: Accounts, Posting Businesses, Requirements & Inquiries
+- [ ] Build real Sign Up, Login, and Logout pages connected to database sessions
+- [ ] Build a form to add and edit a shop or company profile
 - [ ] Build a form to add products sold or raw materials supplied
 - [ ] Build a "Looking to Buy" form so businesses can post real market demand
-- [ ] Save all inquiries to the database with clear confirmation messages
-- [ ] _(Optional)_ Add simple login and a business dashboard to manage listings and view inquiries
+- [ ] Save all inquiries and replies to the database with clear confirmation messages
+- [ ] Build a personal/business Dashboard to manage listings, view inquiries, and see saved bookmarks
 - [ ] **GitHub Update:** Commit and push Phase 7 changes
 
 ---
 
-## Phase 8: Admin & Bulk Data Tools _(Optional)_
-- [ ] Build a simple admin page to view, edit, or approve listings
+## Phase 8: Admin Console & Bulk Data Tools
+- [ ] Build an Admin page to view, edit, feature, or approve businesses and listings
+- [ ] Add Admin management for global Categories/Industries and Currencies (no hardcoded lists)
 - [ ] Add a "Verified" switch for trusted shops and companies
 - [ ] Add a CSV / JSON upload tool to import many real shops and companies at once
 - [ ] **GitHub Update:** Commit and push Phase 8 changes
@@ -145,7 +147,7 @@ A simple, step-by-step checklist to build our website phase by phase.
 | Phase | Name | Status | Pushed to GitHub |
 | :--- | :--- | :--- | :--- |
 | 0 | GitHub Connection & Setup | Done | Yes |
-| 1 | Planning & Design Basics | Pending | No |
+| 1 | Planning & Design Basics | Done | Yes |
 | 2 | Project Setup | Pending | No |
 | 3 | Database & Sample Data | Pending | No |
 | 4 | Main Layout & Home Page | Pending | No |
