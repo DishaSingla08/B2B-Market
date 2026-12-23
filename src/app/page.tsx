@@ -217,8 +217,7 @@ export default async function HomePage() {
             </h1>
             <p className="mt-4 text-base text-[var(--color-ink-muted)] sm:text-lg">
               Connect directly with real shops, factories, wholesalers, and
-              buyers worldwide — complete with company name, contact details,
-              pricing, and minimum order quantities.
+              buyers worldwide.
             </p>
           </div>
 
