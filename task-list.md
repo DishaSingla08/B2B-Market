@@ -76,19 +76,19 @@ A simple, step-by-step checklist to build our website phase by phase.
 ---
 
 ## Phase 5: Search & Discovery Pages
-- [ ] Build the **Find Markets (Where to Sell)** page showing buyers, wholesalers, distributors, and retailers
-- [ ] Build the **Raw Material Suppliers (Where to Buy)** page showing suppliers, mills, and dealers
-- [ ] Build the **All Businesses Directory** page
-- [ ] Add keyword search (by product, raw material, or shop/company name)
-- [ ] Add filters:
-  - [ ] Category / industry
-  - [ ] Location (city / state)
-  - [ ] Business type (manufacturer, wholesaler, retailer, distributor, exporter)
-  - [ ] Price range & minimum order quantity (MOQ)
-  - [ ] Verified businesses only
-- [ ] Add sorting options (newest, highest rated, lowest MOQ, name A–Z)
-- [ ] Add clear loading states and "No results found" messages
-- [ ] **GitHub Update:** Commit and push Phase 5 changes
+- [x] Build the **Find Markets (Where to Sell)** page showing buyers, wholesalers, distributors, and retailers
+- [x] Build the **Raw Material Suppliers (Where to Buy)** page showing suppliers, mills, and dealers
+- [x] Build the **All Businesses Directory** page
+- [x] Add keyword search (by product, raw material, or shop/company name)
+- [x] Add filters:
+  - [x] Category / industry
+  - [x] Location (city / state)
+  - [x] Business type (manufacturer, wholesaler, retailer, distributor, exporter)
+  - [x] Price range & minimum order quantity (MOQ)
+  - [x] Verified businesses only
+- [x] Add sorting options (newest, highest rated, lowest MOQ, name A–Z)
+- [x] Add clear loading states and "No results found" messages
+- [x] **GitHub Update:** Commit and push Phase 5 changes
 
 ---
 
@@ -151,7 +151,7 @@ A simple, step-by-step checklist to build our website phase by phase.
 | 2 | Project Setup | Done | Yes |
 | 3 | Database & Backend APIs | Done | Yes |
 | 4 | Main Layout & Home Page | Done | Yes |
-| 5 | Search & Discovery Pages | Pending | No |
+| 5 | Search & Discovery Pages | Done | Yes |
 | 6 | Complete Shop / Company Detail Pages | Pending | No |
 | 7 | Posting Businesses, Requirements & Inquiries | Pending | No |
 | 8 | Admin & Bulk Data Tools (Optional) | Pending | No |
