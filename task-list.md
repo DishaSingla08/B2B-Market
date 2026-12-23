@@ -116,11 +116,11 @@ A simple, step-by-step checklist to build our website phase by phase.
 ---
 
 ## Phase 8: Admin Console & Bulk Data Tools
-- [ ] Build an Admin page to view, edit, feature, or approve businesses and listings
-- [ ] Add Admin management for global Categories/Industries and Currencies (no hardcoded lists)
-- [ ] Add a "Verified" switch for trusted shops and companies
-- [ ] Add a CSV / JSON upload tool to import many real shops and companies at once
-- [ ] **GitHub Update:** Commit and push Phase 8 changes
+- [x] Build an Admin page to view, edit, feature, or approve businesses and listings
+- [x] Add Admin management for global Categories/Industries and Currencies (no hardcoded lists)
+- [x] Add a "Verified" switch for trusted shops and companies
+- [x] Add a CSV / JSON upload tool to import many real shops and companies at once
+- [x] **GitHub Update:** Commit and push Phase 8 changes
 
 ---
 
@@ -154,7 +154,7 @@ A simple, step-by-step checklist to build our website phase by phase.
 | 5 | Search & Discovery Pages | Done | Yes |
 | 6 | Complete Shop / Company Detail Pages | Done | Yes |
 | 7 | Posting Businesses, Requirements & Inquiries | Done | Yes |
-| 8 | Admin & Bulk Data Tools (Optional) | Pending | No |
+| 8 | Admin & Bulk Data Tools (Optional) | Done | Yes |
 | 9 | Testing, Fixes & Mobile Polish | Pending | No |
 | 10 | Documentation & Launch Guide | Pending | No |
 
