@@ -105,13 +105,13 @@ A simple, step-by-step checklist to build our website phase by phase.
 ---
 
 ## Phase 7: Accounts, Posting Businesses, Requirements & Inquiries
-- [ ] Build real Sign Up, Login, and Logout pages connected to database sessions
-- [ ] Build a form to add and edit a shop or company profile
-- [ ] Build a form to add products sold or raw materials supplied
-- [ ] Build a "Looking to Buy" form so businesses can post real market demand
-- [ ] Save all inquiries and replies to the database with clear confirmation messages
-- [ ] Build a personal/business Dashboard to manage listings, view inquiries, and see saved bookmarks
-- [ ] **GitHub Update:** Commit and push Phase 7 changes
+- [x] Build real Sign Up, Login, and Logout pages connected to database sessions
+- [x] Build a form to add and edit a shop or company profile
+- [x] Build a form to add products sold or raw materials supplied
+- [x] Build a "Looking to Buy" form so businesses can post real market demand
+- [x] Save all inquiries and replies to the database with clear confirmation messages
+- [x] Build a personal/business Dashboard to manage listings, view inquiries, and see saved bookmarks
+- [x] **GitHub Update:** Commit and push Phase 7 changes
 
 ---
 
@@ -153,7 +153,7 @@ A simple, step-by-step checklist to build our website phase by phase.
 | 4 | Main Layout & Home Page | Done | Yes |
 | 5 | Search & Discovery Pages | Done | Yes |
 | 6 | Complete Shop / Company Detail Pages | Done | Yes |
-| 7 | Posting Businesses, Requirements & Inquiries | Pending | No |
+| 7 | Posting Businesses, Requirements & Inquiries | Done | Yes |
 | 8 | Admin & Bulk Data Tools (Optional) | Pending | No |
 | 9 | Testing, Fixes & Mobile Polish | Pending | No |
 | 10 | Documentation & Launch Guide | Pending | No |
