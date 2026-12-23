@@ -212,15 +212,6 @@ export default async function HomePage() {
       <section className="border-b border-[var(--color-border)] bg-gradient-to-b from-blue-50/70 via-white to-[var(--color-bg)] py-14 sm:py-20">
         <div className="app-container">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
-              <Badge variant="brand">
-                <Globe2 className="h-3.5 w-3.5" />
-                Global · All Industries
-              </Badge>
-              <Badge variant="buy">Direct Supplier Details</Badge>
-              <Badge variant="sell">Direct Buyer Demand</Badge>
-            </div>
-
             <h1 className="text-3xl font-bold tracking-tight text-[var(--color-ink)] sm:text-5xl">
               Find where to sell your products &amp; where to buy raw materials
             </h1>
