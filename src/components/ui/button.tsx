@@ -5,10 +5,12 @@ export type ButtonVariant =
   | "primary"
   | "secondary"
   | "outline"
+  | "outlineLight"
   | "ghost"
   | "buy"
   | "sell"
-  | "danger";
+  | "danger"
+  | "dangerGhost";
 
 export type ButtonSize = "sm" | "md" | "lg";
 
@@ -19,6 +21,8 @@ const variantClasses: Record<ButtonVariant, string> = {
     "bg-[var(--color-ink)] text-white hover:bg-slate-800 shadow-sm",
   outline:
     "border border-[var(--color-border)] bg-white text-[var(--color-ink)] hover:bg-slate-50",
+  outlineLight:
+    "border border-slate-400/80 bg-transparent text-white hover:bg-white/10 hover:border-white",
   ghost:
     "bg-transparent text-[var(--color-ink-muted)] hover:bg-slate-100 hover:text-[var(--color-ink)]",
   buy:
@@ -27,6 +31,8 @@ const variantClasses: Record<ButtonVariant, string> = {
     "bg-[var(--color-sell)] text-white hover:bg-violet-800 shadow-sm",
   danger:
     "bg-[var(--color-danger)] text-white hover:bg-red-700 shadow-sm",
+  dangerGhost:
+    "bg-transparent text-[var(--color-danger)] hover:bg-red-50 hover:text-red-700",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {

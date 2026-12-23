@@ -476,7 +476,7 @@ export function AdminClient({
                     ) : null}
                   </div>
                   <Button
-                    variant="ghost"
+                    variant="dangerGhost"
                     size="sm"
                     disabled={busy || cat.listingCount > 0}
                     title={
@@ -485,7 +485,6 @@ export function AdminClient({
                         : "Delete category"
                     }
                     onClick={() => handleDeleteCategory(cat.id, cat.name)}
-                    className="text-[var(--color-danger)] hover:bg-red-50 hover:text-[var(--color-danger)]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </Button>
@@ -595,11 +594,10 @@ export function AdminClient({
                       {cur.isActive ? "Disable" : "Enable"}
                     </Button>
                     <Button
-                      variant="ghost"
+                      variant="dangerGhost"
                       size="sm"
                       disabled={busy || cur.listingCount > 0}
                       onClick={() => handleDeleteCurrency(cur.id, cur.code)}
-                      className="text-[var(--color-danger)] hover:bg-red-50 hover:text-[var(--color-danger)]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -703,11 +701,10 @@ export function AdminClient({
                       <option value="SUSPENDED">Suspended</option>
                     </select>
                     <Button
-                      variant="ghost"
+                      variant="dangerGhost"
                       size="sm"
                       disabled={busy}
                       onClick={() => handleDeleteBusiness(biz.id, biz.name)}
-                      className="text-[var(--color-danger)] hover:bg-red-50 hover:text-[var(--color-danger)]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>
@@ -771,11 +768,10 @@ export function AdminClient({
                       <option value="CLOSED">Closed</option>
                     </select>
                     <Button
-                      variant="ghost"
+                      variant="dangerGhost"
                       size="sm"
                       disabled={busy}
                       onClick={() => handleDeleteListing(item.id, item.title)}
-                      className="text-[var(--color-danger)] hover:bg-red-50 hover:text-[var(--color-danger)]"
                     >
                       <Trash2 className="h-4 w-4" />
                     </Button>

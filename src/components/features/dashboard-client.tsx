@@ -433,11 +433,10 @@ export function DashboardClient({
                     Edit
                   </Button>
                   <Button
-                    variant="ghost"
+                    variant="dangerGhost"
                     size="sm"
                     disabled={busyId === biz.id}
                     onClick={() => handleDeleteBusiness(biz.id, biz.name)}
-                    className="text-[var(--color-danger)] hover:bg-red-50 hover:text-[var(--color-danger)]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Delete
@@ -549,11 +548,10 @@ export function DashboardClient({
                       Edit
                     </Button>
                     <Button
-                      variant="ghost"
+                      variant="dangerGhost"
                       size="sm"
                       disabled={busyId === item.id}
                       onClick={() => handleDeleteListing(item.id, item.title)}
-                      className="text-[var(--color-danger)] hover:bg-red-50 hover:text-[var(--color-danger)]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </Button>
@@ -805,11 +803,11 @@ export function DashboardClient({
                 ) : null}
 
                 <Button
-                  variant="ghost"
+                  variant="dangerGhost"
                   size="sm"
                   disabled={busyId === bm.id}
                   onClick={() => handleRemoveBookmark(bm.id)}
-                  className="text-[var(--color-danger)] hover:bg-red-50 hover:text-[var(--color-danger)] shrink-0"
+                  className="shrink-0"
                 >
                   <Trash2 className="h-4 w-4" />
                 </Button>

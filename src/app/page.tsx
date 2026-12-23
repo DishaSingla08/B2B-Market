@@ -549,11 +549,7 @@ export default async function HomePage() {
               </Button>
             </Link>
             <Link href="/directory">
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-slate-600 bg-transparent text-white hover:bg-slate-800 hover:text-white"
-              >
+              <Button variant="outlineLight" size="lg">
                 Explore Directory
               </Button>
             </Link>

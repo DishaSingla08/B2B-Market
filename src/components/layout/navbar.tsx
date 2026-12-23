@@ -214,8 +214,8 @@ export function Navbar({ appName, initialUser }: NavbarProps) {
                   </Button>
                 </Link>
                 <Button
-                  variant="ghost"
-                  className="w-full justify-start text-[var(--color-danger)] hover:bg-red-50 hover:text-[var(--color-danger)]"
+                  variant="dangerGhost"
+                  className="w-full justify-start"
                   onClick={handleLogout}
                   disabled={signingOut}
                 >
