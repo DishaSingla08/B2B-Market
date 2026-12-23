@@ -47,20 +47,20 @@ A simple, step-by-step checklist to build our website phase by phase.
 ---
 
 ## Phase 3: Database & Backend APIs (No Hardcoded Data)
-- [ ] Set up and connect the local database (SQLite + Prisma)
-- [ ] Create database tables for:
-  - [ ] Users & Sessions (real login/auth)
-  - [ ] Shops / Companies
-  - [ ] Products (what they sell) & Raw Materials (what they supply or need)
-  - [ ] Categories / Industries (open to all industries)
-  - [ ] Currencies (global multi-currency)
-  - [ ] Inquiries (messages between businesses)
-  - [ ] Reviews, Ratings & Bookmarks
-- [ ] Build real backend API routes for authentication and full CRUD (create, read, update, delete)
-- [ ] Make sure zero business listings, categories, currencies, or stats are hardcoded in the frontend
-- [ ] Add a clean CLI helper to promote an existing user account to Admin (no hardcoded passwords)
-- [ ] Test that all API endpoints save, update, filter, and load real database records
-- [ ] **GitHub Update:** Commit and push Phase 3 changes
+- [x] Set up and connect the local database (SQLite + Prisma)
+- [x] Create database tables for:
+  - [x] Users & Sessions (real login/auth)
+  - [x] Shops / Companies
+  - [x] Products (what they sell) & Raw Materials (what they supply or need)
+  - [x] Categories / Industries (open to all industries)
+  - [x] Currencies (global multi-currency)
+  - [x] Inquiries (messages between businesses)
+  - [x] Reviews, Ratings & Bookmarks
+- [x] Build real backend API routes for authentication and full CRUD (create, read, update, delete)
+- [x] Make sure zero business listings, categories, currencies, or stats are hardcoded in the frontend
+- [x] Add a clean CLI helper to promote an existing user account to Admin (no hardcoded passwords)
+- [x] Test that all API endpoints save, update, filter, and load real database records
+- [x] **GitHub Update:** Commit and push Phase 3 changes
 
 ---
 
@@ -149,7 +149,7 @@ A simple, step-by-step checklist to build our website phase by phase.
 | 0 | GitHub Connection & Setup | Done | Yes |
 | 1 | Planning & Design Basics | Done | Yes |
 | 2 | Project Setup | Done | Yes |
-| 3 | Database & Sample Data | Pending | No |
+| 3 | Database & Backend APIs | Done | Yes |
 | 4 | Main Layout & Home Page | Pending | No |
 | 5 | Search & Discovery Pages | Pending | No |
 | 6 | Complete Shop / Company Detail Pages | Pending | No |

@@ -1,0 +1,243 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  USER
+  ADMIN
+}
+
+enum BusinessStatus {
+  ACTIVE
+  PENDING
+  SUSPENDED
+}
+
+enum ListingType {
+  PRODUCT_FOR_SALE
+  RAW_MATERIAL_SUPPLY
+  BUY_REQUIREMENT
+}
+
+enum ListingStatus {
+  ACTIVE
+  PAUSED
+  CLOSED
+}
+
+enum InquiryStatus {
+  NEW
+  READ
+  REPLIED
+  CLOSED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  passwordHash String
+  role         UserRole   @default(USER)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  sessions      Session[]
+  businesses    Business[]
+  sentInquiries Inquiry[]
+  reviews       Review[]
+  bookmarks     Bookmark[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Category {
+  id          String     @id @default(cuid())
+  name        String     @unique
+  slug        String     @unique
+  description String?
+  parentId    String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryTree")
+  listings Listing[]
+
+  @@index([parentId])
+}
+
+model Currency {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  name      String
+  symbol    String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  listings Listing[]
+
+  @@index([isActive])
+}
+
+model Business {
+  id              String         @id @default(cuid())
+  ownerId         String
+  name            String
+  slug            String         @unique
+  tagline         String?
+  description     String
+  logoUrl         String?
+  coverUrl        String?
+  businessTypes   String         @default("[]")
+  yearEstablished Int?
+  companySize     String?
+  contactPerson   String?
+  contactRole     String?
+  phone           String
+  email           String
+  website         String?
+  whatsapp        String?
+  addressLine     String?
+  city            String
+  stateRegion     String?
+  postalCode      String?
+  country         String
+  timezone        String?
+  businessHours   String?
+  taxId           String?
+  certifications  String?
+  paymentTerms    String?
+  shippingTerms   String?
+  isVerified      Boolean        @default(false)
+  isFeatured      Boolean        @default(false)
+  status          BusinessStatus @default(ACTIVE)
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  owner             User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  listings          Listing[]
+  receivedInquiries Inquiry[]
+  reviews           Review[]
+  bookmarks         Bookmark[]
+
+  @@index([ownerId])
+  @@index([country])
+  @@index([city])
+  @@index([isVerified])
+  @@index([isFeatured])
+  @@index([status])
+}
+
+model Listing {
+  id             String        @id @default(cuid())
+  businessId     String
+  categoryId     String
+  currencyId     String
+  type           ListingType
+  title          String
+  slug           String        @unique
+  description    String
+  specifications String?
+  tags           String?
+  imageUrl       String?
+  unit           String
+  minPrice       Float?
+  maxPrice       Float?
+  moq            Int?
+  leadTime       String?
+  shippingScope  String?
+  status         ListingStatus @default(ACTIVE)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  business  Business   @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  category  Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  currency  Currency   @relation(fields: [currencyId], references: [id], onDelete: Restrict)
+  inquiries Inquiry[]
+  bookmarks Bookmark[]
+
+  @@index([businessId])
+  @@index([categoryId])
+  @@index([currencyId])
+  @@index([type])
+  @@index([status])
+}
+
+model Inquiry {
+  id                  String        @id @default(cuid())
+  senderId            String
+  recipientBusinessId String
+  listingId           String?
+  subject             String
+  message             String
+  quantity            Int?
+  targetUnit          String?
+  contactEmail        String
+  contactPhone        String?
+  status              InquiryStatus @default(NEW)
+  replyMessage        String?
+  repliedAt           DateTime?
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  sender            User     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  recipientBusiness Business @relation(fields: [recipientBusinessId], references: [id], onDelete: Cascade)
+  listing           Listing? @relation(fields: [listingId], references: [id], onDelete: SetNull)
+
+  @@index([senderId])
+  @@index([recipientBusinessId])
+  @@index([listingId])
+  @@index([status])
+}
+
+model Review {
+  id         String   @id @default(cuid())
+  businessId String
+  authorId   String
+  rating     Int
+  title      String?
+  comment    String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  business Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  author   User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@unique([businessId, authorId])
+  @@index([businessId])
+  @@index([authorId])
+}
+
+model Bookmark {
+  id         String   @id @default(cuid())
+  userId     String
+  businessId String?
+  listingId  String?
+  createdAt  DateTime @default(now())
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  business Business? @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  listing  Listing?  @relation(fields: [listingId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, businessId])
+  @@unique([userId, listingId])
+  @@index([userId])
+}
+
