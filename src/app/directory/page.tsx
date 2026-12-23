@@ -25,8 +25,8 @@ export default function DirectoryPage() {
             Shops &amp; Companies Directory
           </h1>
           <p className="mt-2 max-w-2xl text-sm sm:text-base text-[var(--color-ink-muted)]">
-            Explore registered businesses worldwide and view their full address,
-            phone, email, website, products sold, and raw materials supplied.
+            Global directory of trusted buyers, shops, and raw material
+            suppliers.
           </p>
         </div>
       </section>
