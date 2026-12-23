@@ -10,11 +10,11 @@ async function main() {
   const passwordHash = await bcrypt.hash("TestDemo123!", 10);
 
   const supplierUser = await prisma.user.upsert({
-    where: { email: "test.supplier@a2zmarket.test" },
+    where: { email: "test.supplier@nextrade.test" },
     update: { isTestData: true },
     create: {
       name: "Demo Supplier Account",
-      email: "test.supplier@a2zmarket.test",
+      email: "test.supplier@nextrade.test",
       passwordHash,
       role: "USER",
       isTestData: true,
@@ -22,11 +22,11 @@ async function main() {
   });
 
   const buyerUser = await prisma.user.upsert({
-    where: { email: "test.buyer@a2zmarket.test" },
+    where: { email: "test.buyer@nextrade.test" },
     update: { isTestData: true },
     create: {
       name: "Demo Buyer Account",
-      email: "test.buyer@a2zmarket.test",
+      email: "test.buyer@nextrade.test",
       passwordHash,
       role: "USER",
       isTestData: true,
@@ -704,7 +704,7 @@ async function main() {
           "Hi Arjun, please share your best FOB Mundra price and sample availability for 2,000 kg of 30s combed organic cotton yarn.",
         quantity: 2000,
         targetUnit: "kg",
-        contactEmail: "test.buyer@a2zmarket.test",
+        contactEmail: "test.buyer@nextrade.test",
         contactPhone: "+1-312-5550175",
         status: "REPLIED",
         replyMessage:
@@ -724,7 +724,7 @@ async function main() {
           "Could you confirm delivery timeline and palletized shipping cost to London for 10 tons of 170 GSM kraft liner rolls?",
         quantity: 10,
         targetUnit: "ton",
-        contactEmail: "test.buyer@a2zmarket.test",
+        contactEmail: "test.buyer@nextrade.test",
         status: "NEW",
         isTestData: true,
       },
@@ -737,8 +737,8 @@ async function main() {
   console.log('  TEST_DATA_FLAG="0" -> Show test data');
   console.log('  TEST_DATA_FLAG="1" -> Hide test data');
   console.log("Demo login accounts (password: TestDemo123!):");
-  console.log("  Supplier: test.supplier@a2zmarket.test");
-  console.log("  Buyer:    test.buyer@a2zmarket.test");
+  console.log("  Supplier: test.supplier@nextrade.test");
+  console.log("  Buyer:    test.buyer@nextrade.test");
   console.log("--------------------------------------------");
 }
 
@@ -750,3 +750,4 @@ main()
   .finally(async () => {
     await prisma.$disconnect();
   });
+

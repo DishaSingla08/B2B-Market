@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import type { UserRole } from "@/types";
 
 export const SESSION_COOKIE_NAME =
-  process.env.SESSION_COOKIE_NAME || "a2zmarket_session";
+  process.env.SESSION_COOKIE_NAME || "nextrade_session";
 
 const SESSION_TTL_DAYS = Number(process.env.SESSION_TTL_DAYS || "30");
 

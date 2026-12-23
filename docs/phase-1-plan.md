@@ -1,11 +1,11 @@
-# A2Zmarket.disha — Phase 1: Design & Architecture Plan
+# NexTrade — Phase 1: Design & Architecture Plan
 
-This document captures our approved plan for **A2Zmarket.disha** before writing application code.
+This document captures our approved plan for **NexTrade** before writing application code.
 
 ---
 
 ## 1. Product Summary
-- **Website Name:** `A2Zmarket.disha`
+- **Website Name:** `NexTrade`
 - **Target Region:** Global (all countries, regions/states, and cities)
 - **Currency:** Multi-currency (stored per listing from a dynamic `Currency` database table)
 - **Industries:** Open to all industries (managed dynamically via a `Category` database table)

@@ -10,7 +10,7 @@ A simple, step-by-step checklist to build our website phase by phase.
 ## Project Notes (Fill in before Phase 1)
 - **GitHub Repo URL:** `https://github.com/DishaSingla08/B2B-Market.git`
 - **Important Rule — Fully Dynamic (No Hardcoding):** Every shop/company, product, raw material, category, currency, location, stat, inquiry, review, and account must come from the real database via backend APIs — never hardcoded in pages or UI components.
-- **Website Name:** `A2Zmarket.disha`
+- **Website Name:** `NexTrade`
 - **Target Region & Currency:** Global (multi-currency stored dynamically in the database)
 - **Industries to Start With:** Open to all industries (categories managed dynamically in the database)
 - **Tech Stack:** Next.js + TypeScript + Tailwind CSS + SQLite/Prisma + Zod + bcryptjs

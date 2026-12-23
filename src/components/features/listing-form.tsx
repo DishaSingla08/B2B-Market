@@ -136,7 +136,7 @@ export function ListingForm({
               Categories or currencies have not been added yet
             </p>
             <p className="mt-1">
-              Because A2Zmarket.disha does not hardcode industries or
+              Because NexTrade does not hardcode industries or
               currencies, an admin needs to add at least one{" "}
               <strong>Category</strong> and one <strong>Currency</strong>{" "}
               before listings can be published.
