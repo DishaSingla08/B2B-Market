@@ -16,6 +16,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(appConfig.url),
   title: {
     default: `${appConfig.name} — Global B2B Market & Raw Material Finder`,
     template: `%s | ${appConfig.name}`,

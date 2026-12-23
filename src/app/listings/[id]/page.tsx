@@ -18,6 +18,7 @@ import {
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { parseBusinessTypes } from "@/lib/slug";
+import { safeUrl } from "@/lib/api";
 import { formatPriceRange, getInitials, getListingTypeMeta } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -372,11 +373,11 @@ export default async function ListingDetailPage({ params }: PageProps) {
                   {listing.business.email}
                 </a>
               </p>
-              {listing.business.website ? (
+              {safeUrl(listing.business.website) ? (
                 <p className="flex items-center gap-2 min-w-0">
                   <Globe2 className="h-4 w-4 shrink-0 text-slate-400" />
                   <a
-                    href={listing.business.website}
+                    href={safeUrl(listing.business.website) as string}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="break-all font-medium text-[var(--color-brand)] hover:underline"

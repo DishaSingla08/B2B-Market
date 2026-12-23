@@ -125,13 +125,13 @@ A simple, step-by-step checklist to build our website phase by phase.
 ---
 
 ## Phase 9: Testing, Fixes & Mobile Polish
-- [ ] Check layout on phone, tablet, and desktop screens
-- [ ] Test all forms with missing/invalid info and verify helpful error messages
-- [ ] Test search, filters, sorting, profile pages, bookmarks, and inquiries end to end
-- [ ] Add page titles and descriptions for search engines (basic SEO)
-- [ ] Fix any bugs, broken links, or design glitches
-- [ ] Run a full build check to confirm there are zero errors
-- [ ] **GitHub Update:** Commit and push Phase 9 changes
+- [x] Check layout on phone, tablet, and desktop screens
+- [x] Test all forms with missing/invalid info and verify helpful error messages
+- [x] Test search, filters, sorting, profile pages, bookmarks, and inquiries end to end
+- [x] Add page titles and descriptions for search engines (basic SEO)
+- [x] Fix any bugs, broken links, or design glitches
+- [x] Run a full build check to confirm there are zero errors
+- [x] **GitHub Update:** Commit and push Phase 9 changes
 
 ---
 
@@ -155,6 +155,6 @@ A simple, step-by-step checklist to build our website phase by phase.
 | 6 | Complete Shop / Company Detail Pages | Done | Yes |
 | 7 | Posting Businesses, Requirements & Inquiries | Done | Yes |
 | 8 | Admin & Bulk Data Tools (Optional) | Done | Yes |
-| 9 | Testing, Fixes & Mobile Polish | Pending | No |
+| 9 | Testing, Fixes & Mobile Polish | Done | Yes |
 | 10 | Documentation & Launch Guide | Pending | No |
 

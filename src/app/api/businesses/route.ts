@@ -125,9 +125,32 @@ export async function GET(request: Request) {
     else if (sort === "oldest") orderBy = { createdAt: "asc" };
     else if (sort === "verified_first") orderBy = { isVerified: "desc" };
 
-    const [total, rows] = await Promise.all([
-      prisma.business.count({ where }),
-      prisma.business.findMany({
+    const total = await prisma.business.count({ where });
+    let businesses: ReturnType<typeof formatBusiness>[];
+
+    if (sort === "rating") {
+      const allRows = await prisma.business.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        include: {
+          reviews: { select: { rating: true } },
+          _count: {
+            select: {
+              listings: { where: { status: "ACTIVE" } },
+              reviews: true,
+            },
+          },
+        },
+      });
+      businesses = allRows
+        .map(formatBusiness)
+        .sort((a, b) => {
+          const diff = (b.avgRating ?? -1) - (a.avgRating ?? -1);
+          return diff !== 0 ? diff : b.reviewCount - a.reviewCount;
+        })
+        .slice((page - 1) * limit, page * limit);
+    } else {
+      const rows = await prisma.business.findMany({
         where,
         orderBy,
         skip: (page - 1) * limit,
@@ -141,13 +164,8 @@ export async function GET(request: Request) {
             },
           },
         },
-      }),
-    ]);
-
-    const businesses = rows.map(formatBusiness);
-
-    if (sort === "rating") {
-      businesses.sort((a, b) => (b.avgRating ?? 0) - (a.avgRating ?? 0));
+      });
+      businesses = rows.map(formatBusiness);
     }
 
     return NextResponse.json({
