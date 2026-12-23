@@ -7,6 +7,7 @@ import {
   validationErrorResponse,
 } from "@/lib/api";
 import { reviewCreateSchema } from "@/lib/validators";
+import { testDataFilter } from "@/lib/test-data";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -18,7 +19,7 @@ export async function GET(request: Request) {
 
   try {
     const reviews = await prisma.review.findMany({
-      where: { businessId },
+      where: { businessId, ...testDataFilter() },
       orderBy: { createdAt: "desc" },
       include: {
         author: { select: { id: true, name: true } },

@@ -9,16 +9,19 @@ import {
 } from "@/lib/api";
 import { slugify } from "@/lib/slug";
 import { categorySchema } from "@/lib/validators";
+import { testDataFilter } from "@/lib/test-data";
 
 export async function GET() {
   try {
+    const td = testDataFilter();
     const categories = await prisma.category.findMany({
+      where: { ...td },
       orderBy: { name: "asc" },
       include: {
         parent: { select: { id: true, name: true, slug: true } },
         _count: {
           select: {
-            listings: { where: { status: "ACTIVE" } },
+            listings: { where: { status: "ACTIVE", ...td } },
           },
         },
       },

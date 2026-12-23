@@ -19,6 +19,7 @@ import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { parseBusinessTypes } from "@/lib/slug";
 import { safeUrl } from "@/lib/api";
+import { isTestDataEnabled, testDataFilter } from "@/lib/test-data";
 import { formatPriceRange, getInitials, getListingTypeMeta } from "@/lib/format";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -74,6 +75,12 @@ export default async function ListingDetailPage({ params }: PageProps) {
 
   if (!listing) notFound();
   if (
+    (listing.isTestData || listing.business.isTestData) &&
+    !isTestDataEnabled()
+  ) {
+    notFound();
+  }
+  if (
     (listing.status !== "ACTIVE" || listing.business.status !== "ACTIVE") &&
     (!currentUser ||
       (currentUser.id !== listing.business.ownerId &&
@@ -94,6 +101,7 @@ export default async function ListingDetailPage({ params }: PageProps) {
       })
     : null;
 
+  const td = testDataFilter();
   const matches: ListingCardData[] = await prisma.listing.findMany({
     where: {
       id: { not: listing.id },
@@ -101,7 +109,8 @@ export default async function ListingDetailPage({ params }: PageProps) {
       categoryId: listing.categoryId,
       type: { in: complementaryTypes(listing.type) },
       status: "ACTIVE",
-      business: { status: "ACTIVE" },
+      business: { status: "ACTIVE", ...td },
+      ...td,
     },
     take: 4,
     orderBy: { createdAt: "desc" },

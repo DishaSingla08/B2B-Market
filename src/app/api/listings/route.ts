@@ -16,6 +16,7 @@ import {
   parseBusinessTypes,
 } from "@/lib/slug";
 import { listingSchema } from "@/lib/validators";
+import { isTestDataEnabled } from "@/lib/test-data";
 
 export async function GET(request: Request) {
   try {
@@ -43,6 +44,9 @@ export async function GET(request: Request) {
     );
 
     const where: Prisma.ListingWhereInput = {};
+    if (!isTestDataEnabled()) {
+      where.isTestData = false;
+    }
 
     if (mine) {
       const user = await getSessionUser();

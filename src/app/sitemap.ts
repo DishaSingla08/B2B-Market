@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { appConfig } from "@/lib/env";
+import { testDataFilter } from "@/lib/test-data";
 
 export const dynamic = "force-dynamic";
 
@@ -15,15 +16,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/directory`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
   ];
 
+  const td = testDataFilter();
   const [businesses, listings] = await Promise.all([
     prisma.business.findMany({
-      where: { status: "ACTIVE" },
+      where: { status: "ACTIVE", ...td },
       select: { slug: true, updatedAt: true },
       orderBy: { updatedAt: "desc" },
       take: 1000,
     }),
     prisma.listing.findMany({
-      where: { status: "ACTIVE", business: { status: "ACTIVE" } },
+      where: { status: "ACTIVE", business: { status: "ACTIVE", ...td }, ...td },
       select: { id: true, updatedAt: true },
       orderBy: { updatedAt: "desc" },
       take: 2000,

@@ -13,6 +13,7 @@ import {
   serializeBusinessTypes,
 } from "@/lib/slug";
 import { businessUpdateSchema } from "@/lib/validators";
+import { isTestDataEnabled, testDataFilter } from "@/lib/test-data";
 
 type RouteContext = { params: Promise<{ idOrSlug: string }> };
 
@@ -28,6 +29,7 @@ export async function GET(_request: Request, context: RouteContext) {
   const { idOrSlug } = await context.params;
 
   try {
+    const td = testDataFilter();
     const business = await prisma.business.findFirst({
       where: {
         OR: [{ id: idOrSlug }, { slug: idOrSlug }],
@@ -35,7 +37,7 @@ export async function GET(_request: Request, context: RouteContext) {
       include: {
         owner: { select: { id: true, name: true } },
         listings: {
-          where: { status: "ACTIVE" },
+          where: { status: "ACTIVE", ...td },
           orderBy: { createdAt: "desc" },
           include: {
             category: { select: { id: true, name: true, slug: true } },
@@ -43,6 +45,7 @@ export async function GET(_request: Request, context: RouteContext) {
           },
         },
         reviews: {
+          where: { ...td },
           orderBy: { createdAt: "desc" },
           include: {
             author: { select: { id: true, name: true } },
@@ -50,14 +53,17 @@ export async function GET(_request: Request, context: RouteContext) {
         },
         _count: {
           select: {
-            listings: { where: { status: "ACTIVE" } },
-            reviews: true,
+            listings: { where: { status: "ACTIVE", ...td } },
+            reviews: { where: { ...td } },
           },
         },
       },
     });
 
     if (!business) return jsonError("Business not found", 404);
+    if (business.isTestData && !isTestDataEnabled()) {
+      return jsonError("Business not found", 404);
+    }
 
     if (business.status !== "ACTIVE") {
       const user = await getSessionUser();

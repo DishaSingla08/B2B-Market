@@ -45,6 +45,7 @@ model User {
   role         UserRole   @default(USER)
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
+  isTestData   Boolean    @default(false)
 
   sessions      Session[]
   businesses    Business[]
@@ -72,6 +73,7 @@ model Category {
   slug        String     @unique
   description String?
   parentId    String?
+  isTestData  Boolean    @default(false)
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 
@@ -80,6 +82,7 @@ model Category {
   listings Listing[]
 
   @@index([parentId])
+  @@index([isTestData])
 }
 
 model Currency {
@@ -87,13 +90,15 @@ model Currency {
   code      String   @unique
   name      String
   symbol    String
-  isActive  Boolean  @default(true)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  isActive   Boolean   @default(true)
+  isTestData Boolean   @default(false)
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 
   listings Listing[]
 
   @@index([isActive])
+  @@index([isTestData])
 }
 
 model Business {
@@ -127,6 +132,7 @@ model Business {
   shippingTerms   String?
   isVerified      Boolean        @default(false)
   isFeatured      Boolean        @default(false)
+  isTestData      Boolean        @default(false)
   status          BusinessStatus @default(ACTIVE)
   createdAt       DateTime       @default(now())
   updatedAt       DateTime       @updatedAt
@@ -163,6 +169,7 @@ model Listing {
   moq            Int?
   leadTime       String?
   shippingScope  String?
+  isTestData     Boolean       @default(false)
   status         ListingStatus @default(ACTIVE)
   createdAt      DateTime      @default(now())
   updatedAt      DateTime      @updatedAt
@@ -194,6 +201,7 @@ model Inquiry {
   status              InquiryStatus @default(NEW)
   replyMessage        String?
   repliedAt           DateTime?
+  isTestData          Boolean       @default(false)
   createdAt           DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
 
@@ -214,6 +222,7 @@ model Review {
   rating     Int
   title      String?
   comment    String
+  isTestData Boolean  @default(false)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
 

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { parseBusinessTypes } from "@/lib/slug";
+import { testDataFilter } from "@/lib/test-data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -30,6 +31,8 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
+  const td = testDataFilter();
+
   const [
     businessCount,
     verifiedCount,
@@ -42,44 +45,48 @@ export default async function HomePage() {
     rawMaterialRows,
     marketDemandRows,
   ] = await Promise.all([
-    prisma.business.count({ where: { status: "ACTIVE" } }),
-    prisma.business.count({ where: { status: "ACTIVE", isVerified: true } }),
+    prisma.business.count({ where: { status: "ACTIVE", ...td } }),
+    prisma.business.count({ where: { status: "ACTIVE", isVerified: true, ...td } }),
     prisma.listing.count({
       where: {
         status: "ACTIVE",
         type: "RAW_MATERIAL_SUPPLY",
-        business: { status: "ACTIVE" },
+        business: { status: "ACTIVE", ...td },
+        ...td,
       },
     }),
     prisma.listing.count({
       where: {
         status: "ACTIVE",
         type: "BUY_REQUIREMENT",
-        business: { status: "ACTIVE" },
+        business: { status: "ACTIVE", ...td },
+        ...td,
       },
     }),
     prisma.listing.count({
       where: {
         status: "ACTIVE",
         type: "PRODUCT_FOR_SALE",
-        business: { status: "ACTIVE" },
+        business: { status: "ACTIVE", ...td },
+        ...td,
       },
     }),
     prisma.business.findMany({
-      where: { status: "ACTIVE" },
+      where: { status: "ACTIVE", ...td },
       select: { country: true },
     }),
     prisma.category.findMany({
+      where: { ...td },
       take: 8,
       orderBy: { name: "asc" },
       include: {
         _count: {
-          select: { listings: { where: { status: "ACTIVE" } } },
+          select: { listings: { where: { status: "ACTIVE", ...td } } },
         },
       },
     }),
     prisma.business.findMany({
-      where: { status: "ACTIVE" },
+      where: { status: "ACTIVE", ...td },
       orderBy: [
         { isFeatured: "desc" },
         { isVerified: "desc" },
@@ -87,11 +94,11 @@ export default async function HomePage() {
       ],
       take: 6,
       include: {
-        reviews: { select: { rating: true } },
+        reviews: { where: { ...td }, select: { rating: true } },
         _count: {
           select: {
-            listings: { where: { status: "ACTIVE" } },
-            reviews: true,
+            listings: { where: { status: "ACTIVE", ...td } },
+            reviews: { where: { ...td } },
           },
         },
       },
@@ -100,7 +107,8 @@ export default async function HomePage() {
       where: {
         status: "ACTIVE",
         type: "RAW_MATERIAL_SUPPLY",
-        business: { status: "ACTIVE" },
+        business: { status: "ACTIVE", ...td },
+        ...td,
       },
       orderBy: { createdAt: "desc" },
       take: 4,
@@ -123,7 +131,8 @@ export default async function HomePage() {
       where: {
         status: "ACTIVE",
         type: "BUY_REQUIREMENT",
-        business: { status: "ACTIVE" },
+        business: { status: "ACTIVE", ...td },
+        ...td,
       },
       orderBy: { createdAt: "desc" },
       take: 4,

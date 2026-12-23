@@ -17,6 +17,7 @@ import {
   serializeBusinessTypes,
 } from "@/lib/slug";
 import { businessSchema } from "@/lib/validators";
+import { isTestDataEnabled } from "@/lib/test-data";
 
 function formatBusiness<
   T extends {
@@ -65,6 +66,9 @@ export async function GET(request: Request) {
     );
 
     const where: Prisma.BusinessWhereInput = {};
+    if (!isTestDataEnabled()) {
+      where.isTestData = false;
+    }
 
     if (mine) {
       const user = await getSessionUser();

@@ -26,6 +26,7 @@ import {
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/auth";
 import { parseBusinessTypes } from "@/lib/slug";
+import { isTestDataEnabled, testDataFilter } from "@/lib/test-data";
 import { formatPriceRange, getInitials, getListingTypeMeta } from "@/lib/format";
 import { safeUrl } from "@/lib/api";
 import { Badge } from "@/components/ui/badge";
@@ -65,11 +66,12 @@ export default async function BusinessDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const currentUser = await getSessionUser();
 
+  const td = testDataFilter();
   const business = await prisma.business.findFirst({
     where: { OR: [{ slug }, { id: slug }] },
     include: {
       listings: {
-        where: { status: "ACTIVE" },
+        where: { status: "ACTIVE", ...td },
         orderBy: { createdAt: "desc" },
         include: {
           category: { select: { id: true, name: true, slug: true } },
@@ -77,6 +79,7 @@ export default async function BusinessDetailPage({ params }: PageProps) {
         },
       },
       reviews: {
+        where: { ...td },
         orderBy: { createdAt: "desc" },
         include: { author: { select: { id: true, name: true } } },
       },
@@ -84,6 +87,7 @@ export default async function BusinessDetailPage({ params }: PageProps) {
   });
 
   if (!business) notFound();
+  if (business.isTestData && !isTestDataEnabled()) notFound();
   if (
     business.status !== "ACTIVE" &&
     (!currentUser ||
@@ -146,7 +150,8 @@ export default async function BusinessDetailPage({ params }: PageProps) {
             status: "ACTIVE",
             businessId: { not: business.id },
             categoryId: { in: categoryIds },
-            business: { status: "ACTIVE" },
+            business: { status: "ACTIVE", ...td },
+            ...td,
           },
           take: 4,
           orderBy: { createdAt: "desc" },

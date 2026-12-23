@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PlusCircle } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { testDataFilter } from "@/lib/test-data";
 import { Badge } from "@/components/ui/badge";
 import { PostHub } from "@/components/features/post-hub";
 import type { ListingType } from "@/types";
@@ -34,18 +35,20 @@ export default async function PostPage({ searchParams }: PostPageProps) {
     ? (rawType as ListingType)
     : "business";
 
+  const td = testDataFilter();
   const [businesses, categories, currencies] = await Promise.all([
     prisma.business.findMany({
-      where: { ownerId: user.id },
+      where: { ownerId: user.id, ...td },
       orderBy: { createdAt: "desc" },
       select: { id: true, name: true },
     }),
     prisma.category.findMany({
+      where: { ...td },
       orderBy: { name: "asc" },
       select: { id: true, name: true },
     }),
     prisma.currency.findMany({
-      where: { isActive: true },
+      where: { isActive: true, ...td },
       orderBy: { code: "asc" },
       select: { id: true, code: true, symbol: true, name: true },
     }),

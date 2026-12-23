@@ -8,17 +8,19 @@ import {
   validationErrorResponse,
 } from "@/lib/api";
 import { currencySchema } from "@/lib/validators";
+import { testDataFilter } from "@/lib/test-data";
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const includeInactive = searchParams.get("all") === "true";
 
+    const td = testDataFilter();
     const currencies = await prisma.currency.findMany({
-      where: includeInactive ? undefined : { isActive: true },
+      where: includeInactive ? { ...td } : { isActive: true, ...td },
       orderBy: { code: "asc" },
       include: {
-        _count: { select: { listings: true } },
+        _count: { select: { listings: { where: { ...td } } } },
       },
     });
 

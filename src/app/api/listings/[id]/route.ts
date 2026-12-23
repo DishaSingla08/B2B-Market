@@ -11,6 +11,7 @@ import {
 } from "@/lib/api";
 import { normalizeTags, parseBusinessTypes } from "@/lib/slug";
 import { listingUpdateSchema } from "@/lib/validators";
+import { isTestDataEnabled, testDataFilter } from "@/lib/test-data";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -45,6 +46,12 @@ export async function GET(_request: Request, context: RouteContext) {
     });
 
     if (!listing) return jsonError("Listing not found", 404);
+    if (
+      (listing.isTestData || listing.business.isTestData) &&
+      !isTestDataEnabled()
+    ) {
+      return jsonError("Listing not found", 404);
+    }
 
     if (listing.status !== "ACTIVE" || listing.business.status !== "ACTIVE") {
       const user = await getSessionUser();
@@ -66,6 +73,7 @@ export async function GET(_request: Request, context: RouteContext) {
           )
         : null;
 
+    const td = testDataFilter();
     const matchTypes = complementaryTypes(listing.type);
     const matches = await prisma.listing.findMany({
       where: {
@@ -74,7 +82,8 @@ export async function GET(_request: Request, context: RouteContext) {
         categoryId: listing.categoryId,
         type: { in: matchTypes },
         status: "ACTIVE",
-        business: { status: "ACTIVE" },
+        business: { status: "ACTIVE", ...td },
+        ...td,
       },
       take: 6,
       orderBy: { createdAt: "desc" },

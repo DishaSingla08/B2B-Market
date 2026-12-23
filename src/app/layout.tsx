@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { appConfig } from "@/lib/env";
 import { getSessionUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { testDataFilter } from "@/lib/test-data";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import "./globals.css";
@@ -33,6 +34,7 @@ export default async function RootLayout({
   const [user, topCategories] = await Promise.all([
     getSessionUser(),
     prisma.category.findMany({
+      where: { ...testDataFilter() },
       take: 6,
       orderBy: { name: "asc" },
       select: { id: true, name: true, slug: true },

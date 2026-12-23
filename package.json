@@ -10,6 +10,8 @@
     "db:generate": "prisma generate",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
+    "db:seed-test": "node scripts/seed-test-data.mjs",
+    "db:clear-test": "node scripts/clear-test-data.mjs",
     "make-admin": "node scripts/make-admin.mjs"
   },
   "dependencies": {
